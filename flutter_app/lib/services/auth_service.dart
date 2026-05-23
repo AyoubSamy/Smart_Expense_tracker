@@ -5,12 +5,16 @@ import 'package:smart_expense_tracker/core/constants/app_constants.dart';
 import 'package:smart_expense_tracker/models/category.dart';
 import 'package:smart_expense_tracker/models/user_profile.dart';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 /// Handles all authentication flows: Google Sign-In and email/password.
 /// Also manages user document creation in Firestore.
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    clientId: kIsWeb ? '347401897372-72faksjsagpd1a4l0ivua9fde8igsbuj.apps.googleusercontent.com' : null,
+  );
 
   /// Returns the currently signed-in [User], or null if not authenticated.
   User? get currentUser => _auth.currentUser;
