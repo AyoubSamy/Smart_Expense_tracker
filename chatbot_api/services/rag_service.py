@@ -109,7 +109,7 @@ def build_rag_chain(
     """
     # LLM — temperature 0.3 for factual + slightly witty responses
     llm = ChatGroq(
-        model="llama-3.3-70b-specdec",
+        model="llama-3.3-70b-versatile",
         temperature=0.3,
         max_tokens=300,
         groq_api_key=os.getenv("GROQ_API_KEY"),
