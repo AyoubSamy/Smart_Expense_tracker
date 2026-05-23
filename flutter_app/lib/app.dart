@@ -47,22 +47,24 @@ final _routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/splash',
     redirect: (context, state) {
-      final isAuthenticated = authState.valueOrNull != null;
-      final isAuthRoute = state.matchedLocation == '/login' ||
-          state.matchedLocation == '/register' ||
-          state.matchedLocation == '/splash';
-
       // Still loading — stay on splash
       if (authState.isLoading) return null;
+
+      final isAuthenticated = authState.valueOrNull != null;
+
+      // Redirect from splash depending on authentication state
+      if (state.matchedLocation == '/splash') {
+        return isAuthenticated ? '/home/dashboard' : '/login';
+      }
+
+      final isAuthRoute = state.matchedLocation == '/login' ||
+          state.matchedLocation == '/register';
 
       // Not authenticated → redirect to login (unless already on auth route)
       if (!isAuthenticated && !isAuthRoute) return '/login';
 
-      // Authenticated → don't go back to login
-      if (isAuthenticated && state.matchedLocation == '/login') {
-        return '/home/dashboard';
-      }
-      if (isAuthenticated && state.matchedLocation == '/register') {
+      // Authenticated → don't go back to login/register
+      if (isAuthenticated && isAuthRoute) {
         return '/home/dashboard';
       }
 

@@ -98,7 +98,11 @@ class AuthService {
 
   /// Signs out from Firebase and Google.
   Future<void> signOut() async {
-    await _googleSignIn.signOut();
+    try {
+      await _googleSignIn.signOut();
+    } catch (_) {
+      // Ignore Google Sign-In errors if not signed in via Google or not initialized
+    }
     await _auth.signOut();
   }
 

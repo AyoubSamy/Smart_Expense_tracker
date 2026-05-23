@@ -2,7 +2,8 @@ import os
 from pathlib import Path
 from langchain.docstore.document import Document
 from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_groq import ChatGroq
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain.chains import ConversationalRetrievalChain
 from langchain.memory import ConversationBufferWindowMemory
 from langchain.prompts import SystemMessagePromptTemplate, ChatPromptTemplate, HumanMessagePromptTemplate
@@ -69,7 +70,7 @@ def expenses_to_documents(expenses: list[dict]) -> list[Document]:
 def build_vectorstore(documents: list[Document]) -> FAISS:
     """
     Embed all expense documents and store them in an in-memory FAISS index.
-    Uses OpenAI's text-embedding-3-small model for embeddings.
+    Uses Hugging Face's all-MiniLM-L6-v2 model for free, local embeddings.
 
     Args:
         documents: LangChain Documents to embed.
@@ -80,9 +81,8 @@ def build_vectorstore(documents: list[Document]) -> FAISS:
     Raises:
         Exception: If embedding or indexing fails.
     """
-    embeddings = OpenAIEmbeddings(
-        model="text-embedding-3-small",
-        openai_api_key=os.getenv("OPENAI_API_KEY"),
+    embeddings = HuggingFaceEmbeddings(
+        model_name="all-MiniLM-L6-v2"
     )
     return FAISS.from_documents(documents, embeddings)
 
@@ -95,7 +95,7 @@ def build_rag_chain(
 ) -> ConversationalRetrievalChain:
     """
     Assembles the full RAG pipeline:
-    - LLM: GPT-4o-mini (concise, 300 token max)
+    - LLM: llama-3.3-70b-specdec (concise, 300 token max)
     - Retriever: top-5 most relevant expense docs
     - Memory: last 5 turns of conversation
     - System prompt: FinBot persona
@@ -108,11 +108,11 @@ def build_rag_chain(
         A ConversationalRetrievalChain ready to invoke.
     """
     # LLM — temperature 0.3 for factual + slightly witty responses
-    llm = ChatOpenAI(
-        model="gpt-4o-mini",
+    llm = ChatGroq(
+        model="llama-3.3-70b-specdec",
         temperature=0.3,
         max_tokens=300,
-        openai_api_key=os.getenv("OPENAI_API_KEY"),
+        groq_api_key=os.getenv("GROQ_API_KEY"),
     )
 
     # Retriever — fetch top 5 most relevant expense documents
