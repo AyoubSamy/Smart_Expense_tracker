@@ -1,0 +1,74 @@
+name: smart_expense_tracker
+description: Smart Expense Tracker — intelligent personal finance management app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^3.1.0
+  firebase_auth: ^5.1.0
+  cloud_firestore: ^5.1.0
+  firebase_storage: ^12.1.0
+  firebase_messaging: ^15.0.0
+  firebase_analytics: ^11.1.0
+
+  # Authentication
+  google_sign_in: ^6.2.1
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.0
+
+  # HTTP Client
+  dio: ^5.4.3+1
+
+  # Local Storage
+  shared_preferences: ^2.3.0
+
+  # Charts
+  fl_chart: ^0.68.0
+
+  # PDF Generation
+  pdf: ^3.10.8
+  printing: ^5.13.1
+
+  # Notifications
+  flutter_local_notifications: ^17.2.2
+
+  # UI Utilities
+  intl: ^0.19.0
+  cached_network_image: ^3.3.1
+  image_picker: ^1.1.2
+  flutter_svg: ^2.0.10+1
+  shimmer: ^3.0.0
+
+  # Fonts
+  google_fonts: ^6.2.1
+
+  # Environment
+  flutter_dotenv: ^5.1.0
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.11
+  riverpod_generator: ^2.4.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+    - .env

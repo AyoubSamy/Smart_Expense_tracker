@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Users ───────────────────────────────────────────────────────────────
+    // Users can only read and write their own document.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // ── Expenses (subcollection) ────────────────────────────────────────
+      // Users can only access their own expenses.
+      match /expenses/{expenseId} {
+        allow read, write: if request.auth != null
+                           && request.auth.uid == userId;
+      }
+    }
+
+    // ── Categories ─────────────────────────────────────────────────────────
+    // Categories are global and read-only for any authenticated user.
+    // Only server-side (admin SDK) or initial seeding can write.
+    match /categories/{categoryId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only writable via Admin SDK or initial seed
+    }
+
+    // ── Deny everything else ────────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
